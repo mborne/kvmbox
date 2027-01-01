@@ -75,9 +75,9 @@ variable "ssh_key_dir" {
 }
 
 variable "ubuntu_image_url" {
-  description = "URL of the Ubuntu cloud image used as base image"
+  description = "URL of the Ubuntu cloud image used as base image (dated release for reproducibility, changing it recreates the nodes)"
   type        = string
-  default     = "https://cloud-images.ubuntu.com/noble/current/noble-server-cloudimg-amd64.img"
+  default     = "https://cloud-images.ubuntu.com/releases/noble/release-20261213/ubuntu-24.04-server-cloudimg-amd64.img"
 }
 
 variable "num_nodes" {
