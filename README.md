@@ -4,7 +4,7 @@
 
 ## Requirements
 
-- Terraform or OpenTofu
+- Terraform or OpenTofu (>= 1.9)
 - libvirt / KVM
 - [Ansible](https://docs.ansible.com/) (optional, to use the generated inventory)
 
