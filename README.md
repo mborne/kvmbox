@@ -21,6 +21,8 @@
 | `ansible/`                 | Ansible inventory template                                                              |
 | `ansible.cfg`              | Ansible configuration (uses `inventory/`)                                               |
 | `terraform.tfvars.example` | Example of variable overrides                                                           |
+| `.github/workflows/ci.yml` | CI: format, validation (Terraform and OpenTofu) and lint                                |
+| `.tflint.hcl`              | TFLint configuration                                                                    |
 
 ## Usage
 
