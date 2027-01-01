@@ -10,3 +10,4 @@
 # no_proxy             = "localhost,127.0.0.1,.example.org"
 # network_cidr         = "192.168.50.0/24"
 # node_ip_start        = 201
+# ubuntu_image_url     = "https://cloud-images.ubuntu.com/releases/noble/release-YYYYMMDD/ubuntu-24.04-server-cloudimg-amd64.img"

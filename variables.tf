@@ -26,12 +26,22 @@ variable "network_cidr" {
   description = "CIDR of the dedicated network (NAT, the gateway is the first host)"
   type        = string
   default     = "192.168.50.0/24"
+
+  validation {
+    condition     = can(cidrnetmask(var.network_cidr))
+    error_message = "network_cidr must be a valid IPv4 CIDR (e.g. 192.168.50.0/24)."
+  }
 }
 
 variable "node_ip_start" {
   description = "Host number of the first node in network_cidr (201 => 192.168.50.201, 192.168.50.202, ...)"
   type        = number
   default     = 201
+
+  validation {
+    condition     = var.node_ip_start >= 2 && floor(var.node_ip_start) == var.node_ip_start
+    error_message = "node_ip_start must be an integer greater than or equal to 2 (0 is the network address, 1 is the gateway)."
+  }
 }
 
 variable "disable_apparmor" {
@@ -65,9 +75,9 @@ variable "ssh_key_dir" {
 }
 
 variable "ubuntu_image_url" {
-  description = "URL of the Ubuntu cloud image used as base image"
+  description = "URL of the Ubuntu cloud image used as base image (dated release for reproducibility, changing it recreates the nodes)"
   type        = string
-  default     = "https://cloud-images.ubuntu.com/noble/current/noble-server-cloudimg-amd64.img"
+  default     = "https://cloud-images.ubuntu.com/releases/noble/release-20261213/ubuntu-24.04-server-cloudimg-amd64.img"
 }
 
 variable "num_nodes" {
@@ -78,6 +88,12 @@ variable "num_nodes" {
   validation {
     condition     = var.num_nodes >= 1 && var.num_nodes <= 99 && floor(var.num_nodes) == var.num_nodes
     error_message = "num_nodes must be an integer between 1 and 99."
+  }
+
+  # The last host number of the network is the broadcast address
+  validation {
+    condition     = var.node_ip_start + var.num_nodes - 1 <= pow(2, 32 - tonumber(split("/", var.network_cidr)[1])) - 2
+    error_message = "Not enough addresses in network_cidr (${var.network_cidr}) for ${var.num_nodes} node(s) starting at host number ${var.node_ip_start}: reduce num_nodes or node_ip_start, or use a larger network."
   }
 }
 

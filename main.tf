@@ -137,6 +137,11 @@ resource "libvirt_volume" "node_disk" {
       type = "qcow2"
     }
   }
+
+  # An overlay is only valid with the base image it was created from
+  lifecycle {
+    replace_triggered_by = [libvirt_volume.ubuntu_base]
+  }
 }
 
 resource "libvirt_domain" "node" {
@@ -233,4 +238,9 @@ resource "libvirt_domain" "node" {
   }
 
   running = true
+
+  # Recreate the node when its disk is replaced (e.g. new base image)
+  lifecycle {
+    replace_triggered_by = [libvirt_volume.node_disk[each.key]]
+  }
 }
